@@ -83,8 +83,10 @@ struct TribunalView: View {
         switch phase {
         case .intro:
             introContent
+                .entrance("intro")
         case .collectHandoff:
             handoffContent
+                .entrance("handoff-\(writerIndex)")
         case .collectWrite:
             writeContent
         case .defense, .vote:
@@ -200,6 +202,7 @@ struct TribunalView: View {
                     .stroke(Theme.Color.ink, lineWidth: 2)
             )
             .accessibilityElement(children: .combine)
+            .entrance(session?.chargeText)
 
             if phase == .defense, let accused = session?.accused {
                 Text("\(accused.name) a 30 secondes pour se défendre. Écoutez… puis votez.")
@@ -241,6 +244,7 @@ struct TribunalView: View {
                 Text(verdict == .guilty ? "Coupable - 1 pénalité" : "Non coupable - libéré")
                     .font(Theme.Font.display(20))
                     .foregroundStyle(verdict == .guilty ? Theme.Color.neon : Theme.Color.success)
+                    .stamp("verdict")
                     .accessibilityAddTraits(.updatesFrequently)
             }
         }
@@ -262,6 +266,7 @@ struct TribunalView: View {
                     .foregroundStyle(tint)
                 Text("\(count)")
                     .font(Theme.Font.mono(18, weight: .bold))
+                    .rolling(count)
                     .foregroundStyle(Theme.Color.ink)
                 Text(label.uppercased())
                     .font(Theme.Font.mono(10, weight: .bold))
@@ -497,6 +502,7 @@ private struct TribunalRecapView: View {
                         .background(Theme.Color.surface)
                         .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.control))
                         .accessibilityElement(children: .combine)
+                        .entrance(entry.player.id, index: index)
                     }
                 }
             }

@@ -42,6 +42,7 @@ struct HubView: View {
                         )
                     }
                 }
+                .buttonStyle(PressableButtonStyle())
             }
             .padding(20)
         }
@@ -98,6 +99,8 @@ struct HubView: View {
             appState.themeMode = isDark ? .light : .dark
         } label: {
             Image(systemName: isDark ? "sun.max.fill" : "moon.fill")
+                .contentTransition(.symbolEffect(.replace))
+                .animation(.easeInOut(duration: Theme.Motion.base), value: isDark)
                 .foregroundStyle(Theme.Color.inkSecondary)
         }
         .frame(width: 44, height: 44)
@@ -113,7 +116,7 @@ struct HubView: View {
                     .font(.system(size: 28))
                     .foregroundStyle(Theme.Color.pop(0))
                 Spacer()
-                Text("LE COUPE-GORGE")
+                Text("BORDERLAND")
                     .font(Theme.Font.display(18))
                     .foregroundStyle(Theme.Color.ink)
                 Text("Le jeu de cartes")
@@ -130,7 +133,7 @@ struct HubView: View {
                     .stroke(Theme.Color.neon.opacity(0.4), lineWidth: 1)
             )
         }
-        .accessibilityLabel("Le Coupe-Gorge, le jeu de cartes")
+        .accessibilityLabel("Borderland, le jeu de cartes")
     }
 
     private var rouletteTile: some View {

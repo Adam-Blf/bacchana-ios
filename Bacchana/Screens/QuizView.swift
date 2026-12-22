@@ -83,6 +83,7 @@ struct QuizView: View {
                             .font(.system(size: 12))
                         Text("Cagnotte : \(pot)")
                             .font(Theme.Font.mono(12, weight: .bold))
+                            .rolling(pot)
                     }
                     .foregroundStyle(Theme.Color.ink)
                     .padding(.horizontal, 12)
@@ -109,9 +110,11 @@ struct QuizView: View {
             case .question:
                 if let question = session.currentQuestion {
                     questionCard(session: session, question: question)
+                        .entrance(session.turnNumber)
                 }
             case .choice:
                 choiceCard
+                    .stamp("choice-\(session.turnNumber)")
             case .finished:
                 QuizRecapView(
                     players: activePlayers,
@@ -160,6 +163,7 @@ struct QuizView: View {
                     .background(Theme.Color.success.opacity(0.18))
                     .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.control))
                     .accessibilityAddTraits(.updatesFrequently)
+                    .entrance("answer")
             } else {
                 Button {
                     haptic(.light)
@@ -396,6 +400,7 @@ private struct QuizRecapView: View {
                         .background(Theme.Color.surface)
                         .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.control))
                         .accessibilityElement(children: .combine)
+                        .entrance(entry.player.id, index: index)
                     }
                 }
             }

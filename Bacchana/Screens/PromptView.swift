@@ -29,6 +29,7 @@ struct PromptView: View {
 
             if let item = currentItem {
                 promptCard(for: item)
+                    .entrance("\(item.id)-\(currentPlayerIndex)")
             } else {
                 Text("Pack indisponible.")
                     .font(Theme.Font.body(15))

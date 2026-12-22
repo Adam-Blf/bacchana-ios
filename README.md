@@ -8,7 +8,7 @@
 [![license](https://img.shields.io/github/license/Adam-Blf/bacchana-ios?style=flat-square&color=D4A437)](LICENSE)
 <!-- adam-badges:end -->
 
-[![version](https://img.shields.io/badge/version-0.16.0-D4A437?style=flat-square)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-0.18.0-D4A437?style=flat-square)](CHANGELOG.md)
 [![CI](https://img.shields.io/github/actions/workflow/status/Adam-Blf/bacchana-ios/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Adam-Blf/bacchana-ios/actions/workflows/ci.yml)
 [![release](https://img.shields.io/github/actions/workflow/status/Adam-Blf/bacchana-ios/release.yml?label=release&style=flat-square)](RELEASING.md)
 [![platform](https://img.shields.io/badge/platform-iOS%2017%2B-001329?style=flat-square)](project.yml)
@@ -21,7 +21,7 @@ taverne, thèmes clair et sombre : papier crème ou encre neutre (jamais de
 brun/bois), accent orange, ombres dures noires, carte blanche géante comme
 élément signature. Bascule clair/sombre/système persistée, discrète dans
 le Hub. L'univers taverne est conservé intact : le jeu de cartes s'appelle
-toujours Le Coupe-Gorge, "Le Taulier" reste Le Taulier, etc.
+toujours Borderland, "Le Taulier" reste Le Taulier, etc.
 
 Développé sur Windows. Aucun compilateur Swift local n'est disponible sur
 cette machine : le projet Xcode est **généré par XcodeGen** depuis
@@ -90,12 +90,12 @@ flowchart TD
         Theme["Theme (SwiftUI Color depuis ThemePalette, polices)"]
         Welcome["WelcomeView (check-in joueurs + genre/statut facultatifs)"]
         Hub["HubView (grille des modes)"]
-        Borderland["BorderlandView (Le Coupe-Gorge : carte, flip, contest)"]
+        Borderland["BorderlandView (Borderland : carte, flip, contest)"]
         PromptView["PromptView (générique multi-modes)"]
         Roulette["RouletteView (La Roue du Destin, embarqué)"]
         TribunalView["TribunalView (Le Pilori, embarqué, récap local)"]
         AuctionView["AuctionView (La Criée, embarqué, chrono 60s)"]
-        QuizView["QuizView (Quitte ou Trinque, embarqué, récap local)"]
+        QuizView["QuizView (Quitte ou Double, embarqué, récap local)"]
         RankingView["RankingView (Le Tableau d'Honneur, embarqué, récap local)"]
         WouldYouRatherView["WouldYouRatherView (Tu préfères, embarqué, récap local)"]
         Recap["RecapView (podium)"]
@@ -175,7 +175,7 @@ dépôt frère `bacchana-content` et synchronisés ici via
 `Tu préfères` n'est plus un pack de prompt : depuis la v0.9.0 c'est un mode
 embarqué à mécanique de vote (`WouldYouRatherSession.swift`,
 `WouldYouRatherContent.swift`, `WouldYouRatherView.swift`), au même titre que
-Quitte ou Trinque ou Le Tableau d'Honneur. Le pack `tu-preferes-classique`
+Quitte ou Double ou Le Tableau d'Honneur. Le pack `tu-preferes-classique`
 de `bacchana-content` reste à retirer côté dépôt frère lors du prochain
 `sync_content.py` pour éviter qu'il ne réapparaisse dans le catalogue.
 

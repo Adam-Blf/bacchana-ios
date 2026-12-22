@@ -63,3 +63,36 @@ struct CardView: View {
         return "\(card.rank.rawValue) de \(suitName)"
     }
 }
+
+/// Turns `card` over once, on appearance. Give it a new `.id` per draw.
+///
+/// Two layers, each covering half of the turn: a single rotated `CardView`
+/// showed the value mirrored during the first half, since its content changes
+/// as soon as the state does and not when the edge is passed.
+struct FlippingCardView: View {
+    let card: Card
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var faceUp = false
+
+    // Just short of a right angle: at exactly 90 the projection is singular.
+    private let edge = 89.9
+    private var half: Double { Theme.Motion.flip / 2 }
+
+    var body: some View {
+        ZStack {
+            CardView(card: nil, isFlipped: false)
+                .rotation3DEffect(.degrees(faceUp ? edge : 0), axis: (x: 0, y: 1, z: 0))
+                .animation(reduceMotion ? nil : .easeIn(duration: half), value: faceUp)
+                .opacity(faceUp ? 0 : 1)
+                .animation(reduceMotion ? nil : .linear(duration: 0.01).delay(half), value: faceUp)
+                .accessibilityHidden(true)
+
+            CardView(card: card)
+                .rotation3DEffect(.degrees(faceUp ? 0 : -edge), axis: (x: 0, y: 1, z: 0))
+                .animation(reduceMotion ? nil : .easeOut(duration: half).delay(half), value: faceUp)
+                .opacity(faceUp ? 1 : 0)
+                .animation(reduceMotion ? nil : .linear(duration: 0.01).delay(half), value: faceUp)
+        }
+        .onAppear { faceUp = true }
+    }
+}

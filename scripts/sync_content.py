@@ -11,14 +11,8 @@ Usage:
 
 Idempotent: safe to re-run, overwrites its own output only.
 
-Note (v0.16.0 product rename, La Tournee -> Bacchana, final name): the sibling
-content repo folder itself was also renamed this time, from
-`bacchana-content` to `bacchana-content` (only its folder name changed -
-the game universe content, mode names, "Le Taulier", etc. are unchanged).
-`CONTENT_ROOT`/`PACKS_DST`/`CATALOG_DST` below point at the renamed
-`bacchana-content`/`Bacchana/` folders - this is the destination path that
-broke silently once before (see CHANGELOG 0.10.0); keep it in sync with the
-actual sibling repo and iOS app folder names at every rename.
+`CONTENT_ROOT` expects bacchana-content cloned next to this repository. A wrong
+destination path once broke the sync silently (see CHANGELOG 0.10.0).
 """
 from __future__ import annotations
 

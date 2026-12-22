@@ -23,6 +23,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
+      - name: Lexicon and version guard
+        # Comments and the internal raw value "gorgees" (never displayed) are allowed.
+        run: |
+          if grep -rniwE "alcool|trinqu[a-z]*|bi[eè]res?|vodka|whisky|rhum|tequila|cocktails?|ap[eé]ros?|ivres?|gorg[eé]es?|coupe-gorge" \
+            --include='*.swift' --include='*.json' Bacchana BacchanaCore \
+            | grep -vE ':[0-9]+: *//|= "gorgees"'; then
+            echo "Terme interdit dans l'application (App Store 1.4.3)" && exit 1
+          fi
+          grep -q "MARKETING_VERSION: \"$(cat VERSION)\"" project.yml \
+            || { echo "VERSION et MARKETING_VERSION divergent" && exit 1; }
+
       - name: Show Xcode version
         run: xcodebuild -version
 

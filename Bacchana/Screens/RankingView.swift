@@ -241,6 +241,7 @@ struct RankingView: View {
                             .font(Theme.Font.body(14, weight: .bold))
                             .foregroundStyle(Theme.Color.ink)
                     }
+                    .entrance(playerId, index: index)
                 }
             }
             .frame(maxWidth: .infinity)
@@ -257,6 +258,7 @@ struct RankingView: View {
                 .foregroundStyle(Theme.Color.inkSecondary)
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.updatesFrequently)
+                .stamp(session.phase == .reveal)
 
             VStack(spacing: 8) {
                 ForEach(round.choices) { choice in
@@ -477,6 +479,7 @@ private struct RankingRecapView: View {
                         .background(Theme.Color.surface)
                         .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.control))
                         .accessibilityElement(children: .combine)
+                        .entrance(entry.player.id, index: index)
                     }
                 }
             }

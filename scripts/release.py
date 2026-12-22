@@ -68,6 +68,7 @@ def bump_version_ios(version_str, dry_run=False):
         return
 
     project_file.write_text(new_content)
+    Path("VERSION").write_text(f"{version_str}\n")
     print(f"Updated {project_file}: MARKETING_VERSION={version_str}, CURRENT_PROJECT_VERSION={current_project_version}")
 
 

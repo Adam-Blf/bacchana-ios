@@ -26,6 +26,7 @@ struct RecapView: View {
                     VStack(spacing: 12) {
                         ForEach(Array(rankedPlayers.enumerated()), id: \.element.id) { index, player in
                             playerRow(rank: index + 1, player: player)
+                                .entrance(player.id, index: index)
                         }
                     }
                 }
