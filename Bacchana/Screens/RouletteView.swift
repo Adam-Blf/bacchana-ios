@@ -32,6 +32,7 @@ struct RouletteView: View {
 
             if let result {
                 resultCard(result)
+                    .stamp(spinsPlayed)
             }
 
             Spacer()

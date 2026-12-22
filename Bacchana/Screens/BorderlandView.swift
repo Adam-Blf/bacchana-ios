@@ -3,13 +3,14 @@ import BacchanaCore
 
 struct BorderlandView: View {
     @EnvironmentObject private var appState: AppState
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     @State private var engine: BorderlandEngine?
     @State private var currentCard: Card?
     @State private var lastPenalty: PenaltyResult?
-    @State private var currentPlayerIndex = 0
-    @State private var isFlipped = false
+    /// Identity of the card on the table: each draw is a new card to turn over.
+    /// A boolean reset and set again in the same update never animated, so
+    /// only the first card of the game used to flip.
+    @State private var drawCount = 0
 
     var body: some View {
         VStack(spacing: 24) {
@@ -17,17 +18,19 @@ struct BorderlandView: View {
 
             Spacer()
 
-            CardView(card: currentCard, isFlipped: isFlipped)
-                .rotation3DEffect(
-                    .degrees(isFlipped ? 0 : 180),
-                    axis: (x: 0, y: 1, z: 0)
-                )
-                .animation(reduceMotion ? nil : .easeInOut(duration: Theme.Motion.flip), value: isFlipped)
+            if let currentCard {
+                FlippingCardView(card: currentCard)
+                    .id(drawCount)
+            } else {
+                CardView(card: nil, isFlipped: false)
+            }
 
             if let penalty = lastPenalty {
                 Text(penalty.displayText)
                     .font(Theme.Font.mono(18, weight: .bold))
                     .foregroundStyle(penalty.unit == .majorPenalty ? Theme.Color.neon : Theme.Color.ink)
+                    // Lands once the card is face up, never before.
+                    .stamp(drawCount, delay: Theme.Motion.flip)
             }
 
             Spacer()
@@ -91,15 +94,12 @@ struct BorderlandView: View {
 
     private func drawCard() {
         guard let engine else { return }
-        isFlipped = false
         let drawnCard = engine.drawCard()
         let loser = engine.currentPlayer
         currentCard = drawnCard
         if let drawnCard {
             lastPenalty = engine.resolvePenalty(for: drawnCard, loser: loser)
         }
-        withAnimation {
-            isFlipped = true
-        }
+        drawCount += 1
     }
 }

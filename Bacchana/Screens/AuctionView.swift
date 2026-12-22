@@ -109,6 +109,7 @@ struct AuctionView: View {
             challengeContent
         case .result:
             resultCard
+                .stamp("result")
         }
     }
 
@@ -139,6 +140,7 @@ struct AuctionView: View {
         VStack(spacing: 12) {
             Text("\(secondsLeft)s")
                 .font(Theme.Font.display(44))
+                .rolling(secondsLeft)
                 // danger, pas cardRed : compte a rebours = rouge d'UI semantique
                 // thematisable, cardRed reste reserve aux pips/cardFace.
                 .foregroundStyle(secondsLeft <= 10 ? Theme.Color.danger : Theme.Color.ink)
@@ -158,6 +160,7 @@ struct AuctionView: View {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     Text("\(cited)")
                         .font(Theme.Font.display(40))
+                        .rolling(cited)
                         .foregroundStyle(Theme.Color.ink)
                     Text("/\(bid)")
                         .font(Theme.Font.body(18))
@@ -222,6 +225,7 @@ struct AuctionView: View {
 
             Text("\(value)")
                 .font(Theme.Font.display(52))
+                .rolling(value)
                 .foregroundStyle(Theme.Color.ink)
                 .frame(minWidth: 80)
                 .accessibilityLabel(accessibilityLabel)

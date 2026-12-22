@@ -75,7 +75,7 @@ enum Theme {
 
         /// Rotation des aplats "pop" pour les icônes des tuiles du Hub -
         /// signature visuelle festive plutôt qu'un accent unique répété sur
-        /// chaque mode. `neon` reste l'accent principal (Le Coupe-Gorge, jeu
+        /// chaque mode. `neon` reste l'accent principal (Borderland, jeu
         /// signature), les autres suivent.
         static let popPalette: [SwiftUI.Color] = [neon, popPink, popBlue, popLime, popYellow]
 

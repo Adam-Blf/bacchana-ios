@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import BacchanaCore
 
-/// Quitte ou Trinque - quiz de culture générale à cagnotte. Bonne réponse :
+/// Quitte ou Double - quiz de culture générale à cagnotte. Bonne réponse :
 /// les points rejoignent la cagnotte du joueur, qui choisit ensuite entre
 /// cumuler (tout risquer) ou distribuer. Mauvaise réponse : il prend sa
 /// cagnotte + les points en jeu en pénalités. Mirrors
@@ -61,7 +61,7 @@ struct QuizView: View {
                 Spacer()
 
                 VStack(spacing: 2) {
-                    Text("QUITTE OU TRINQUE")
+                    Text("QUITTE OU DOUBLE")
                         .font(Theme.Font.body(13, weight: .medium))
                         .foregroundStyle(Theme.Color.inkSecondary)
                     if let currentPlayer, session?.phase != .finished {
@@ -83,6 +83,7 @@ struct QuizView: View {
                             .font(.system(size: 12))
                         Text("Cagnotte : \(pot)")
                             .font(Theme.Font.mono(12, weight: .bold))
+                            .rolling(pot)
                     }
                     .foregroundStyle(Theme.Color.ink)
                     .padding(.horizontal, 12)
@@ -109,9 +110,11 @@ struct QuizView: View {
             case .question:
                 if let question = session.currentQuestion {
                     questionCard(session: session, question: question)
+                        .entrance(session.turnNumber)
                 }
             case .choice:
                 choiceCard
+                    .stamp("choice-\(session.turnNumber)")
             case .finished:
                 QuizRecapView(
                     players: activePlayers,
@@ -160,6 +163,7 @@ struct QuizView: View {
                     .background(Theme.Color.success.opacity(0.18))
                     .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.control))
                     .accessibilityAddTraits(.updatesFrequently)
+                    .entrance("answer")
             } else {
                 Button {
                     haptic(.light)
@@ -250,7 +254,7 @@ struct QuizView: View {
             case .choice:
                 VStack(spacing: 12) {
                     primaryButton("Je distribue mes \(pot) point\(pot > 1 ? "s" : "")", systemImage: "arrow.triangle.branch", action: handleDistribute)
-                    secondaryButton("Je cumule (quitte ou trinque)", systemImage: "flame.fill", action: handleKeep)
+                    secondaryButton("Je cumule (quitte ou double)", systemImage: "flame.fill", action: handleKeep)
                 }
             case .finished:
                 EmptyView()
@@ -349,7 +353,7 @@ struct QuizView: View {
     }
 }
 
-/// Local recap for Quitte ou Trinque: `Player.penalties` never gets mutated
+/// Local recap for Quitte ou Double: `Player.penalties` never gets mutated
 /// by this mode, so the addition is built straight from
 /// `QuizSessionState.penaltyCounts` instead of routing through the shared
 /// `RecapView`.
@@ -396,6 +400,7 @@ private struct QuizRecapView: View {
                         .background(Theme.Color.surface)
                         .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.control))
                         .accessibilityElement(children: .combine)
+                        .entrance(entry.player.id, index: index)
                     }
                 }
             }

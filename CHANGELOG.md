@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.18.0] - 2026-12-22
+
+### Corrigé
+
+- **La carte de Borderland ne se retournait que la première fois.** L'état était
+  remis à zéro puis rétabli dans la même mise à jour, SwiftUI ne voyait donc
+  aucun changement. Pendant la première moitié du geste, la valeur s'affichait
+  aussi à l'envers.
+- Borderland et Quitte ou Double reprennent leur nom, et plus aucun texte ne
+  parle de trinquer : l'App Store pouvait refuser l'application pour cela.
+- Les six paquets gratuits sont resynchronisés : 377 cartes corrigées.
+- `VERSION` était resté à 0.16.0, la CI vérifie maintenant qu'il suit le projet.
+
+### Animations
+
+- Les écrans arrivent de droite à l'aller, de gauche au retour.
+- Les cagnottes, votes et chronos défilent, les verdicts tombent comme un
+  tampon, les classements se montent ligne à ligne, les tuiles s'enfoncent.
+- Aucune boucle, et « Réduire les animations » affiche directement l'état final.
+  Les écrans à secret n'animent que leur entrée.
+
 ## [0.17.0] - 2026-08-30
 
 ### Le paywall vendait un catalogue qui n'existe plus

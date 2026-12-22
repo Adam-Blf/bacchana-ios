@@ -35,9 +35,25 @@ final class AppState: ObservableObject {
         case recap
         case paywall
         case settings
+
+        /// Distance from the entry screen, to tell going deeper from going back.
+        fileprivate var depth: Int {
+            switch self {
+            case .welcome: return 0
+            case .hub: return 1
+            case .recap, .paywall, .settings: return 3
+            default: return 2
+            }
+        }
     }
 
-    @Published var route: Route = .welcome
+    @Published var route: Route = .welcome {
+        didSet { isGoingBack = route.depth < oldValue.depth }
+    }
+
+    /// Direction of the last navigation, read by `RootView`'s transition.
+    private(set) var isGoingBack = false
+
     @Published var playerNames: [String] {
         didSet { persistPlayerNames() }
     }

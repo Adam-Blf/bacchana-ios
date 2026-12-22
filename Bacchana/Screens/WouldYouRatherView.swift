@@ -4,7 +4,7 @@ import BacchanaCore
 
 /// Tu préfères - dilemme A ou B à mécanique de vote. Le téléphone tourne,
 /// chaque joueur actif tape son camp en privé. Au reveal, la minorité
-/// trinque ; égalité parfaite ou vote unanime, personne ne trinque. Mirrors
+/// paie ; égalité parfaite ou vote unanime, personne ne paie. Mirrors
 /// `bacchana-site/src/components/screens/WouldYouRatherScreen.tsx`.
 ///
 /// The mode keeps its own local `penaltyCounts` via `WouldYouRatherSessionState`
@@ -78,6 +78,7 @@ struct WouldYouRatherView: View {
                             .font(.system(size: 12))
                         Text("Votes : \(session.votes.count)/\(session.players.count)")
                             .font(Theme.Font.mono(12, weight: .bold))
+                            .rolling(session.votes.count)
                     }
                     .foregroundStyle(Theme.Color.ink)
                     .padding(.horizontal, 12)
@@ -104,10 +105,12 @@ struct WouldYouRatherView: View {
             case .voting:
                 if let question = session.currentQuestion, let currentVoter {
                     votingCard(question: question, voter: currentVoter)
+                        .entrance("vote-\(session.roundNumber)-\(currentVoter.id)")
                 }
             case .reveal:
                 if let question = session.currentQuestion {
                     revealCard(session: session, question: question)
+                        .stamp("reveal-\(session.roundNumber)")
                 }
             case .finished:
                 WouldYouRatherRecapView(
@@ -174,6 +177,7 @@ struct WouldYouRatherView: View {
             RoundedRectangle(cornerRadius: Theme.Radius.control)
                 .stroke(Theme.Color.ink, lineWidth: 2)
         )
+        .buttonStyle(PressableButtonStyle())
     }
 
     private func revealCard(session: WouldYouRatherSessionState, question: WouldYouRatherQuestion) -> some View {
@@ -223,7 +227,7 @@ struct WouldYouRatherView: View {
 
     private func revealText(session: WouldYouRatherSessionState, losingSide: WouldYouRatherSide?) -> String {
         guard losingSide != nil else {
-            return "Égalité ou unanimité : personne ne trinque !"
+            return "Égalité ou unanimité : personne ne paie !"
         }
         let losers = session.players.filter { session.votes[$0.id] == losingSide }
         let names = losers.map(\.name).joined(separator: ", ")
@@ -348,6 +352,7 @@ private struct WouldYouRatherRecapView: View {
                         .background(Theme.Color.surface)
                         .clipShape(RoundedRectangle(cornerRadius: Theme.Radius.control))
                         .accessibilityElement(children: .combine)
+                        .entrance(entry.player.id, index: index)
                     }
                 }
             }
